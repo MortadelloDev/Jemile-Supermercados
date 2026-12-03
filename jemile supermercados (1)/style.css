@@ -1,0 +1,722 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff8f0;
+    color: #222;
+}
+
+/* --- CABEÇALHO --- */
+#cabecalho-principal {
+    background-color: #f4ff33;
+    border-top: 4px solid #000000;
+    border-bottom: 3px solid #d90429;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    height: 100px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#logo-mercado {
+    height: 72px;
+    width: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #d90429;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.texto-logo {
+    display: flex;
+    flex-direction: column;
+}
+
+#nome-mercado {
+    font-family: 'Stardos Stencil', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #d90429;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+#subtitulo-mercado {
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.lista-links {
+    list-style: none;
+    display: flex;
+    gap: 45px;
+    align-items: center;
+}
+
+.link-menu {
+    text-decoration: none;
+    color: #000000;
+    font-family: 'Stardos Stencil', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.link-menu:hover {
+    background-color: #d90429;
+    color: #f4ff33;
+    transform: translateY(-2px);
+}
+
+/* --- BANNER ROTATIVO --- */
+#banner-rotativo {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    background-color: #111;
+}
+
+.slide-banner {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    pointer-events: none;
+}
+
+.slide-banner.ativo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.slide-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55); /* Escurece levemente a foto para o texto brilhar */
+    transform: scale(1.02);
+    transition: transform 6s ease;
+}
+
+.slide-banner.ativo img {
+    transform: scale(1.08); /* Efeito sutil de zoom enquanto o slide está ativo */
+}
+
+.overlay-banner {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    max-width: 620px;
+    color: #ffffff;
+    z-index: 2;
+}
+
+.tag-destaque {
+    display: inline-block;
+    background-color: #f4ff33;
+    color: #000;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.overlay-banner h1 {
+    font-family: 'Stardos Stencil', sans-serif;
+    font-size: 46px;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    text-shadow: 2px 3px 10px rgba(0, 0, 0, 0.7);
+}
+
+.overlay-banner p {
+    font-size: 17px;
+    margin-bottom: 24px;
+    color: #f1f1f1;
+    text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.btn-banner {
+    display: inline-block;
+    background-color: #ff6b00;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.5);
+    transition: all 0.25s ease;
+}
+
+.btn-banner:hover {
+    background-color: #d90429;
+    transform: translateY(-3px);
+}
+
+/* Setas e bolinhas do banner */
+.seta-banner {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    border: none;
+    font-size: 26px;
+    padding: 14px 18px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 5;
+    transition: background 0.2s;
+}
+
+.seta-banner:hover {
+    background-color: #d90429;
+}
+
+.seta-banner.esquerda { left: 20px; }
+.seta-banner.direita { right: 20px; }
+
+.indicadores-banner {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+}
+
+.bolinha {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.bolinha.ativo {
+    background-color: #f4ff33;
+    transform: scale(1.3);
+}
+
+/* --- SEÇÕES DE CONTEÚDO --- */
+.secao-container {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.fundo-destaque {
+    background: linear-gradient(135deg, #ff8c42 0%, #ff6b00 100%);
+    color: #fff;
+}
+
+.titulo-secao {
+    font-family: 'Stardos Stencil', sans-serif;
+    font-size: 38px;
+    margin-bottom: 8px;
+    color: #d90429;
+}
+
+.fundo-destaque .titulo-secao {
+    color: #f4ff33;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitulo-secao {
+    font-size: 16px;
+    margin-bottom: 45px;
+    opacity: 0.85;
+}
+
+/* Cards de Setores */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card-setor {
+    background: #ffffff;
+    padding: 30px 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-bottom: 4px solid #ff8c42;
+    transition: transform 0.3s ease;
+}
+
+.card-setor:hover {
+    transform: translateY(-8px);
+}
+
+.icone-setor {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 14px auto;
+}
+
+.card-setor h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+/* Cards de Ofertas */
+.grid-ofertas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.card-oferta {
+    background: #ffffff;
+    color: #222;
+    border-radius: 18px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.card-oferta:hover {
+    transform: scale(1.03);
+}
+
+.selo-desconto {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #d90429;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.foto-produto {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    display: block;
+    margin: 15px auto;
+}
+
+.preco-antigo {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.preco-novo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+/* Contato */
+.box-contato {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.info-contato h3 {
+    font-size: 24px;
+    color: #d90429;
+    margin-bottom: 15px;
+}
+
+.info-contato p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.form-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-contato input,
+.form-contato textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-contato input:focus,
+.form-contato textarea:focus {
+    border-color: #ff8c42;
+}
+
+.btn-enviar {
+    background-color: #d90429;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.btn-enviar:hover {
+    background-color: #a8001e;
+}
+
+/* Rodapé */
+#rodape {
+    background-color: #1a1a1a;
+    color: #f4ff33;
+    text-align: center;
+    padding: 22px;
+    font-size: 14px;
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+    #cabecalho-principal {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 12px;
+    }
+    .lista-links {
+        gap: 15px;
+    }
+    .link-menu {
+        font-size: 18px;
+    }
+    .overlay-banner h1 {
+        font-size: 30px;
+    }
+    #banner-rotativo {
+        height: 420px;
+    }
+}
+
+/* Área do botão WhatsApp */
+.area-whatsapp {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #f4fdf7;
+    padding: 30px;
+    border-radius: 16px;
+    border: 2px solid #25D366;
+}
+
+.area-whatsapp h3 {
+    font-size: 22px;
+    color: #128C7E;
+    margin-bottom: 10px;
+}
+
+.area-whatsapp p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+    color: #333;
+}
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: #25D366;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    transition: all 0.25s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.5);
+}
+
+/* Botão Ver no Mapa (Street View) */
+.btn-mapa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    background-color: #1a73e8;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(26, 115, 232, 0.35);
+    transition: all 0.25s ease;
+}
+
+.btn-mapa:hover {
+    background-color: #1557b0;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(26, 115, 232, 0.5);
+}
+
+/* --- SEÇÃO FIXA DE NEWSLETTER NO FIM DA PÁGINA --- */
+.secao-newsletter {
+    background: linear-gradient(135deg, #f4ff33 0%, #ffe600 100%);
+    padding: 55px 8%;
+    text-align: center;
+    border-top: 4px solid #d90429;
+}
+
+.box-newsletter {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.box-newsletter h2 {
+    font-family: 'Stardos Stencil', sans-serif;
+    font-size: 30px;
+    color: #d90429;
+    margin-bottom: 10px;
+}
+
+.box-newsletter p {
+    color: #444;
+    margin-bottom: 22px;
+    font-size: 15px;
+}
+
+.form-newsletter {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.input-email-news {
+    flex: 1;
+    min-width: 240px;
+    padding: 14px 18px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+.input-email-news:focus {
+    border-color: #d90429;
+}
+
+.btn-news-enviar {
+    background-color: #d90429;
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+}
+
+.btn-news-enviar:hover {
+    background-color: #a8001e;
+    transform: translateY(-2px);
+}
+
+/* --- MODAL (POP-UP DE ENTRADA) --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.modal-overlay.aberto {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-caixa {
+    background: #ffffff;
+    max-width: 440px;
+    width: 100%;
+    padding: 35px 28px;
+    border-radius: 22px;
+    text-align: center;
+    position: relative;
+    border-top: 8px solid #f4ff33;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    animation: subirModal 0.35s ease;
+}
+
+@keyframes subirModal {
+    from { transform: translateY(25px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.btn-fechar-x {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #888;
+    cursor: pointer;
+}
+
+.btn-fechar-x:hover {
+    color: #d90429;
+}
+
+.icone-sino {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.modal-caixa h3 {
+    font-family: 'Stardos Stencil', sans-serif;
+    font-size: 25px;
+    color: #d90429;
+    margin-bottom: 10px;
+}
+
+.modal-caixa p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.botoes-decisao {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn-aceitar {
+    background-color: #16a34a;
+    color: #fff;
+    border: none;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1;
+    transition: background 0.2s;
+}
+
+.btn-aceitar:hover {
+    background-color: #15803d;
+}
+
+.btn-recusar {
+    background-color: #e5e7eb;
+    color: #374151;
+    border: none;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1;
+    transition: background 0.2s;
+}
+
+.btn-recusar:hover {
+    background-color: #d1d5db;
+}
+
+.form-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-modal input {
+    padding: 14px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-modal input:focus {
+    border-color: #16a34a;
+}
+
+.escondido {
+    display: none;
+}
+
+.btn-exportar-txt {
+    margin-top: 10px;
+    background: transparent;
+    color: #aaa;
+    border: 1px solid #444;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emile Supermercados - A Melhor Opção</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="cabecalho-principal">
+        <div class="logo-container">
+            <img src="img/emilelogo.jpg" alt="Logo Emile Supermercados" id="logo-mercado">
+            <div class="texto-logo">
+                <span id="nome-mercado">Emile</span>
+                <span id="subtitulo-mercado">Supermercados</span>
+            </div>
+        </div>
+
+        <nav id="menu-navegacao">
+            <ul class="lista-links">
+                <li class="item-menu"><a href="#produtos" class="link-menu">Produtos</a></li>
+                <li class="item-menu"><a href="#descontos" class="link-menu">Descontos</a></li>
+                <li class="item-menu"><a href="#contatar" class="link-menu">Contatar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="conteudo-principal">
+        <!-- BANNER ROTATIVO MODERNO -->
+        <section id="banner-rotativo">
+            <div class="slide-banner ativo">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Tc6NTaV_kbbSNQLRM9C9e-sHtXyDJevrY50WEEhaSBTJDlz0cph1-tY9CppdeAnr6brwJCRqWZQBpvMcW1-QPuLyq6zORVT3LvGydK3Qly46tSszNlalsFNhL6tohaXweDrI4iB8CR9p5X=s680-w680-h510-rw" alt="Hortifruti Emile Supermercados">
+                <div class="overlay-banner">
+                    <span class="tag-destaque">QUALIDADE GARANTIDA</span>
+                    <h1>Hortifruti Fresquinho Todos os Dias</h1>
+                    <p>Frutas, verduras e legumes selecionados direto do produtor para a sua mesa.</p>
+                    <a href="#descontos" class="btn-banner">Ver Ofertas da Semana</a>
+                </div>
+            </div>
+
+            <div class="slide-banner">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SPZSV5pWJ_Cp4S3q5-F3iiXilPg9MfJcmWGO48FhYeSznkPXpEQJwRH_vbsxX5ZWYDJ5yBnfDrLh-1IflSSYxpVbD8cvcO7Pl_C8JhL6UGtypJS9pe2Z73BER5h8eSHODok89aE9su6PRv=s680-w680-h510-rw" alt="Corredor do mercado">
+                <div class="overlay-banner">
+                    <span class="tag-destaque">ECONOMIA DE VERDADE</span>
+                    <h1>A Melhor Opção Para Sua Família</h1>
+                    <p>Variedade completa em mercearia, limpeza e bebidas com os menores preços da região.</p>
+                    <a href="#produtos" class="btn-banner">Explorar Setores</a>
+                </div>
+            </div>
+
+            <div class="slide-banner">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RnZes9kSrv_TlepFYJXbe3Qxe035kwjypw44mKwFYZtQkINknx02mFdIdxpV8JmBg2IEhAK_8vwfDATLS9KUDZOEiYI1B4U4H73KHhI1YkUsJ6tI-JxnakA8J6ZE63Nz4Y-MDXobAj4CR0=s680-w680-h510-rw" alt="Limpeza e Utilidades">
+                <div class="overlay-banner">
+                    <span class="tag-destaque">SUPER DESCONTOS</span>
+                    <h1>Tudo Para a Sua Casa em Um Só Lugar</h1>
+                    <p>Aproveite nossas promoções especiais de fim de semana.</p>
+                    <a href="#contatar" class="btn-banner">Fale Conosco</a>
+                </div>
+            </div>
+
+            <!-- Botões de controle do banner -->
+            <button class="seta-banner esquerda" id="btn-anterior">&#10094;</button>
+            <button class="seta-banner direita" id="btn-proximo">&#10095;</button>
+            <div class="indicadores-banner" id="indicadores"></div>
+        </section>
+
+<!-- SEÇÃO DE SETORES / PRODUTOS -->
+        <section id="produtos" class="secao-container">
+            <h2 class="titulo-secao">Nossos Setores</h2>
+            <p class="subtitulo-secao">Tudo o que você precisa com frescor e atendimento de primeira</p>
+            
+            <div class="grid-cards">
+                <div class="card-setor">
+                    <img src="img/hortifruiti.png" alt="Ícone Hortifruti" class="icone-setor">
+                    <h3>Hortifruti</h3>
+                    <p>Frutas da estação, folhas verdes e legumes colhidos diariamente.</p>
+                </div>
+                <div class="card-setor">
+                    <img src="img/aougue.png" alt="Ícone Açougue e Frios" class="icone-setor">
+                    <h3>Açougue & Frios</h3>
+                    <p>Cortes selecionados, carnes frescas e frios fatiados na hora.</p>
+                </div>
+                <div class="card-setor">
+                    <img src="img/padaria.png" alt="Ícone Padaria" class="icone-setor">
+                    <h3>Padaria</h3>
+                    <p>Pão francês quentinho a toda hora, bolos caseiros e salgados.</p>
+                </div>
+                <div class="card-setor">
+                    <img src="img/mercearia.png" alt="Ícone Mercearia e Limpeza" class="icone-setor">
+                    <h3>Mercearia & Limpeza</h3>
+                    <p>As melhores marcas de alimentos, bebidas e produtos para o lar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE DESCONTOS -->
+        <section id="descontos" class="secao-container fundo-destaque">
+            <h2 class="titulo-secao">Ofertas Imperdíveis</h2>
+            <p class="subtitulo-secao">Preços baixos válidos enquanto durarem os estoques</p>
+
+            <div class="grid-ofertas">
+                <div class="card-oferta">
+                    <span class="selo-desconto">-25% OFF</span>
+                    <img src="img/banana.png" alt="Banana Nanica" class="foto-produto">
+                    <h3>Banana Nanica (kg)</h3>
+                    <p class="preco-antigo">De R$ 5,99</p>
+                    <p class="preco-novo">R$ 4,49</p>
+                </div>
+                <div class="card-oferta">
+                    <span class="selo-desconto">-30% OFF</span>
+                    <img src="img/amaciante.png" alt="Amaciante Concentrado" class="foto-produto">
+                    <h3>Amaciante Concentrado</h3>
+                    <p class="preco-antigo">De R$ 14,90</p>
+                    <p class="preco-novo">R$ 10,40</p>
+                </div>
+                <div class="card-oferta">
+                    <span class="selo-desconto">OFERTA</span>
+                    <img src="img/arroz.png" alt="Arroz Tipo 1 5kg" class="foto-produto">
+                    <h3>Arroz Tipo 1 (5kg)</h3>
+                    <p class="preco-antigo">De R$ 28,90</p>
+                    <p class="preco-novo">R$ 23,99</p>
+                </div>
+            </div>
+        </section>
+<!-- SEÇÃO DE CONTATO -->
+        <section id="contatar" class="secao-container">
+            <h2 class="titulo-secao">Entre em Contato</h2>
+            <p class="subtitulo-secao">Faça seu pedido pelo WhatsApp ou venha nos visitar!</p>
+
+            <div class="box-contato">
+                <div class="info-contato">
+                    <h3>Onde Estamos?</h3>
+                    <p>Venha aproveitar nossas ofertas diretamente na loja.</p>
+                    <p><strong>Horário:</strong> Segunda a Sábado, das 08:00 às 18:30 | Domingos, das 08:00 às 13:00</p>
+                    <p><strong>WhatsApp:</strong> (11) 94386-7209</p>
+
+                    <!-- Botão que abre direto no Street View -->
+                    <a href="https://www.google.com/maps/@-23.7411657,-46.3729939,762a,75y,280.98h,86.99t/data=!3m7!1e1!3m5!1snBqkg9y8PkC8DGiIXRKFig!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D3.0135664602389483%26panoid%3DnBqkg9y8PkC8DGiIXRKFig%26yaw%3D280.98357391578065!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                        🗺️ Ver no Mapa (Street View)
+                    </a>
+                </div>
+
+                <div class="area-whatsapp">
+                    <h3>💬 Atendimento Rápido</h3>
+                    <p>Clique no botão abaixo para falar direto com a nossa equipe e fazer seu pedido:</p>
+                    <a href="https://wa.me/5511943867209?text=Olá!%20Vim%20pelo%20site%20do%20Emile%20Supermercados%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                        Chamar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+</main>
+<!-- SEÇÃO FIXA DE NEWSLETTER NO FIM DA PÁGINA (CASO RECUSE O POP-UP) -->
+        <section id="newsletter-rodape" class="secao-newsletter">
+            <div class="box-newsletter">
+                <h2>📩 Receba Nossas Ofertas no Seu E-mail!</h2>
+                <p>Recusou o aviso ou mudou de ideia? Cadastre seu e-mail abaixo para receber promoções e novidades do Emile Supermercados.</p>
+                
+                <form action="https://formsubmit.co/natan.do.carmo.ndc@gmail.com" method="POST" class="form-newsletter" id="form-newsletter-rodape">
+                    <input type="hidden" name="_subject" value="Novo cliente cadastrado para ofertas - Emile Supermercados!">
+                    <input type="hidden" name="_captcha" value="false">
+                    
+                    <input type="email" name="email" placeholder="Digite seu melhor e-mail..." required class="input-email-news">
+                    <button type="submit" class="btn-news-enviar">Quero Receber Ofertas</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- POP-UP (MODAL) -->
+    <div id="modal-notificacao" class="modal-overlay">
+        <div class="modal-caixa">
+            <button id="btn-fechar-modal" class="btn-fechar-x" title="Fechar">&times;</button>
+            
+            <!-- Pergunta inicial -->
+            <div id="etapa-pergunta">
+                <span class="icone-sino">🔔</span>
+                <h3>Quer receber notificações e novidades?</h3>
+                <p>Fique por dentro das promoções semanais e ofertas relâmpago do <strong>Emile Supermercados</strong> direto no seu e-mail!</p>
+                <div class="botoes-decisao">
+                    <button id="btn-aceitar-notif" class="btn-aceitar">Sim, eu quero!</button>
+                    <button id="btn-recusar-notif" class="btn-recusar">Agora não</button>
+                </div>
+            </div>
+
+            <!-- Campo para digitar o e-mail (abre se clicar em "Sim") -->
+            <div id="etapa-email" class="escondido">
+                <span class="icone-sino">✉️</span>
+                <h3>Digite seu e-mail</h3>
+                <p>Enviaremos um e-mail de confirmação e as melhores ofertas da semana:</p>
+                
+                
+                <form action="https://formsubmit.co/natan.do.carmo.ndc@gmail.com" method="POST" id="form-newsletter-modal" class="form-modal">
+                    <input type="hidden" name="_subject" value="Novo cliente cadastrado (Pop-up) - Emile Supermercados!">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <input type="email" name="email" id="input-email-modal" placeholder="exemplo@email.com" required>
+                    <button type="submit" class="btn-aceitar">Cadastrar E-mail</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<footer id="rodape">
+        <p>&copy; 2026 Emile Supermercados — A Melhor Opção. Todos os direitos reservados.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
